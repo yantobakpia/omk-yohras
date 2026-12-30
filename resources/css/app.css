@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme static {
+    --color-forest: #344d3b;
+    --color-forest-deep: #24362a;
+    --color-heading: #24362a;
+    --color-sage: #78866b;
+    --color-ivory: #f7f5ef;
+    --color-ivory-deep: #efece2;
+    --color-ivory-contrast: var(--color_on_accent, #f7f5ef);
+    --color-gold: #b4975a;
+    --color-gold-soft: #d8c79b;
+    --color-hero-name: #ffffff;
+    --color-hero-parish: #b4975a;
+    --color-hero-tagline: #f7f5ef;
+    --color-hero-description: #f7f5ef;
+    --color-footer-bg: #24362a;
+    --color-footer-text: #f7f5ef;
+    --color-footer-accent: #d8c79b;
+    --color-ink: #202820;
+    --color-ink-soft: #4d564d;
+    --color-line: #dedcd4;
+
+    --font-display: 'Lora', ui-serif, Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --radius-card: 0.625rem;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--color-ivory);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        line-height: 1.65;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-display);
+        color: var(--color-heading);
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-gold);
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        background-color: var(--color-gold-soft);
+        color: var(--color-heading);
+    }
+}
+
+@layer components {
+    .prose-omk {
+        color: var(--color-ink-soft);
+    }
+
+    .prose-omk p,
+    .prose-omk ul,
+    .prose-omk ol,
+    .prose-omk blockquote {
+        margin-block: 1.15em;
+    }
+
+    .prose-omk h2,
+    .prose-omk h3 {
+        margin-top: 1.8em;
+        margin-bottom: 0.6em;
+    }
+
+    .prose-omk ul {
+        list-style: disc;
+        padding-inline-start: 1.35rem;
+    }
+
+    .prose-omk ol {
+        list-style: decimal;
+        padding-inline-start: 1.35rem;
+    }
+
+    .prose-omk a {
+        color: var(--color-forest);
+        text-decoration: underline;
+        text-decoration-color: var(--color-gold);
+        text-underline-offset: 3px;
+    }
+
+    .prose-omk blockquote {
+        border-inline-start: 3px solid var(--color-gold);
+        padding-inline-start: 1rem;
+        font-family: var(--font-display);
+        font-style: italic;
+        color: var(--color-heading);
+    }
+}
