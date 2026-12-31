@@ -32,6 +32,6 @@ class Neighborhood extends Model
 
     public function hasMembers(): bool
     {
-        return $this->members()->exists();
+        return $this->members()->withTrashed()->exists();
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\NeighborhoodResource\RelationManagers;
 
 use App\Filament\Resources\MemberResource;
-use Filament\Actions;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -25,16 +24,16 @@ class MembersRelationManager extends RelationManager
                 Tables\Columns\TextColumn::make('status')->label('Status')->badge(),
             ])
             ->headerActions([
-                Actions\Action::make('create_member')
+                Tables\Actions\Action::make('create_member')
                     ->label('Tambah anggota')
                     ->icon('heroicon-o-user-plus')
                     ->url(fn (): string => MemberResource::getUrl('create', ['neighborhood' => $this->getOwnerRecord()->getKey()])),
             ])
             ->actions([
-                Actions\Action::make('edit')
+                Tables\Actions\EditAction::make()
                     ->label('Ubah')
-                    ->icon('heroicon-o-pencil-square')
                     ->url(fn ($record): string => MemberResource::getUrl('edit', ['record' => $record])),
+                Tables\Actions\DeleteAction::make()->label('Hapus'),
             ]);
     }
 }

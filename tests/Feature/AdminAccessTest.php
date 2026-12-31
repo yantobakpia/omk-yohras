@@ -2,6 +2,8 @@
 
 use App\Filament\Resources\EvaluationResource;
 use App\Filament\Resources\EvaluationResource\Pages\ListEvaluations;
+use App\Filament\Resources\NeighborhoodResource\Pages\ViewNeighborhood;
+use App\Filament\Resources\NeighborhoodResource\RelationManagers\MembersRelationManager;
 use App\Filament\Resources\NewsResource;
 use App\Filament\Resources\UserResource;
 use App\Models\Announcement;
@@ -85,14 +87,31 @@ it('grants policies only to active users', function () {
         ->and($inactive->can('create', News::class))->toBeFalse();
 });
 
-it('prevents deleting a neighborhood that still has members', function () {
+it('renders the neighborhood member relation manager', function () {
     $user = User::factory()->create(['is_active' => true]);
     $neighborhood = Neighborhood::factory()->create();
     Member::factory()->create(['neighborhood_id' => $neighborhood->id]);
 
+    $this->actingAs($user)->get("/admin/neighborhoods/{$neighborhood->id}")->assertOk();
+
+    Livewire::test(MembersRelationManager::class, [
+        'ownerRecord' => $neighborhood,
+        'pageClass' => ViewNeighborhood::class,
+    ])->assertSuccessful();
+});
+
+it('prevents deleting a neighborhood that still has members', function () {
+    $user = User::factory()->create(['is_active' => true]);
+    $neighborhood = Neighborhood::factory()->create();
+    $member = Member::factory()->create(['neighborhood_id' => $neighborhood->id]);
+
     expect($user->can('delete', $neighborhood))->toBeFalse();
 
-    $neighborhood->members()->first()->delete();
+    $member->delete();
+
+    expect($user->can('delete', $neighborhood->fresh()))->toBeFalse();
+
+    $member->forceDelete();
 
     expect($user->can('delete', $neighborhood->fresh()))->toBeTrue();
 });

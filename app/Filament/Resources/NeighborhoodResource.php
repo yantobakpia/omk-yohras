@@ -7,6 +7,7 @@ use App\Filament\Resources\NeighborhoodResource\RelationManagers\MembersRelation
 use App\Models\Neighborhood;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -74,11 +75,15 @@ class NeighborhoodResource extends Resource
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make()
+                    ->modalHeading('Hapus lingkungan')
+                    ->modalDescription(fn (Neighborhood $record): string => $record->hasMembers()
+                        ? 'Lingkungan ini masih memiliki '.$record->members()->withTrashed()->count().' anggota (termasuk yang terhapus sementara). Hapus tidak akan dijalankan.'
+                        : 'Lingkungan akan dihapus permanen.')
                     ->before(function (Tables\Actions\DeleteAction $action, Neighborhood $record) {
                         if ($record->hasMembers()) {
                             Notification::make()
                                 ->title('Lingkungan masih memiliki anggota')
-                                ->body('Pindahkan atau hapus data anggota terlebih dahulu, atau nonaktifkan lingkungan ini.')
+                                ->body('Pindahkan atau hapus permanen data anggota (termasuk yang terhapus sementara) terlebih dahulu, atau nonaktifkan lingkungan ini.')
                                 ->danger()
                                 ->send();
 

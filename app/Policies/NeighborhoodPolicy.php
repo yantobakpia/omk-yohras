@@ -9,6 +9,6 @@ class NeighborhoodPolicy extends ActiveUserPolicy
 {
     public function delete(User $user, Neighborhood $neighborhood): bool
     {
-        return $user->is_active && ! $neighborhood->hasMembers();
+        return $user->is_active && ! $neighborhood->members()->withTrashed()->exists();
     }
 }
