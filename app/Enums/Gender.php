@@ -2,7 +2,9 @@
 
 namespace App\Enums;
 
-enum Gender: string
+use Filament\Support\Contracts\HasLabel;
+
+enum Gender: string implements HasLabel
 {
     case Male = 'male';
     case Female = 'female';
@@ -13,6 +15,11 @@ enum Gender: string
             self::Male => 'Laki-laki',
             self::Female => 'Perempuan',
         };
+    }
+
+    public function getLabel(): ?string
+    {
+        return $this->label();
     }
 
     /**

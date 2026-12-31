@@ -2,7 +2,10 @@
 
 namespace App\Enums;
 
-enum MemberStatus: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
+
+enum MemberStatus: string implements HasColor, HasLabel
 {
     case Active = 'active';
     case Inactive = 'inactive';
@@ -24,6 +27,16 @@ enum MemberStatus: string
             self::Inactive => 'warning',
             self::Alumni => 'gray',
         };
+    }
+
+    public function getLabel(): ?string
+    {
+        return $this->label();
+    }
+
+    public function getColor(): string|array|null
+    {
+        return $this->color();
     }
 
     /**

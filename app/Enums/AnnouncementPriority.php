@@ -2,7 +2,10 @@
 
 namespace App\Enums;
 
-enum AnnouncementPriority: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
+
+enum AnnouncementPriority: string implements HasColor, HasLabel
 {
     case Normal = 'normal';
     case Important = 'important';
@@ -24,6 +27,16 @@ enum AnnouncementPriority: string
             self::Important => 'warning',
             self::Urgent => 'danger',
         };
+    }
+
+    public function getLabel(): ?string
+    {
+        return $this->label();
+    }
+
+    public function getColor(): string|array|null
+    {
+        return $this->color();
     }
 
     /**

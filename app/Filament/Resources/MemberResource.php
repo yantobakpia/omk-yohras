@@ -89,7 +89,7 @@ class MemberResource extends Resource
                         ->tel()
                         ->maxLength(20)
                         ->helperText('Contoh: 081234567890. Nomor akan dinormalisasi otomatis.')
-                        ->rule(function (string $attribute, $value, \Closure $fail) {
+                        ->rule(fn (): \Closure => function (string $attribute, $value, \Closure $fail) {
                             if (filled($value) && ! Whatsapp::isValid((string) $value)) {
                                 $fail('Nomor WhatsApp tidak valid.');
                             }
@@ -110,7 +110,7 @@ class MemberResource extends Resource
                         ->label('Nomor WhatsApp orang tua atau wali')
                         ->tel()
                         ->maxLength(20)
-                        ->rule(function (string $attribute, $value, \Closure $fail) {
+                        ->rule(fn (): \Closure => function (string $attribute, $value, \Closure $fail) {
                             if (filled($value) && ! Whatsapp::isValid((string) $value)) {
                                 $fail('Nomor WhatsApp orang tua atau wali tidak valid.');
                             }

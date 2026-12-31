@@ -2,7 +2,10 @@
 
 namespace App\Enums;
 
-enum EvaluationStatus: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
+
+enum EvaluationStatus: string implements HasColor, HasLabel
 {
     case New = 'new';
     case InReview = 'in_review';
@@ -30,6 +33,16 @@ enum EvaluationStatus: string
             self::Spam => 'danger',
             self::Archived => 'gray',
         };
+    }
+
+    public function getLabel(): ?string
+    {
+        return $this->label();
+    }
+
+    public function getColor(): string|array|null
+    {
+        return $this->color();
     }
 
     /**

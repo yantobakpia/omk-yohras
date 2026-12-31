@@ -2,7 +2,9 @@
 
 namespace App\Enums;
 
-enum EvaluationCategory: string
+use Filament\Support\Contracts\HasLabel;
+
+enum EvaluationCategory: string implements HasLabel
 {
     case Activity = 'activity';
     case Management = 'management';
@@ -23,6 +25,11 @@ enum EvaluationCategory: string
             self::General => 'Saran umum',
             self::Other => 'Lainnya',
         };
+    }
+
+    public function getLabel(): ?string
+    {
+        return $this->label();
     }
 
     /**
