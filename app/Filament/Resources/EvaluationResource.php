@@ -40,7 +40,7 @@ class EvaluationResource extends Resource
 
     public static function getGlobalSearchResultDetails(Model $record): array
     {
-        return ['Kategori' => $record->category?->getLabel() ?? '-'];
+        return ['Kategori' => $record->category?->label() ?? '-'];
     }
 
     public static function form(Form $form): Form
