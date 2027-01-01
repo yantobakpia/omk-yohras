@@ -13,8 +13,10 @@ use App\Models\Gallery;
 use App\Models\Member;
 use App\Models\Neighborhood;
 use App\Models\News;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
@@ -40,6 +42,22 @@ it('lets active users open admin resources', function () {
     $this->get('/admin')->assertOk();
     $this->get('/admin/members')->assertOk();
     $this->get('/admin/news')->assertOk();
+});
+
+it('keeps a long organization name in site identity without stretching admin branding', function () {
+    $user = User::factory()->create(['is_active' => true]);
+    $name = 'Orang Muda Katolik Paroki Santo Yohanes Rasul Wilayah Kebakramat';
+
+    Setting::put('omk_name', $name);
+
+    $this->actingAs($user)
+        ->get('/admin/manage-settings')
+        ->assertOk()
+        ->assertSee($name);
+
+    expect(filament()->getPanel('admin')->getBrandName())->toBe(
+        Str::limit($name, 20),
+    );
 });
 
 it('renders every admin list page without navigation errors', function () {

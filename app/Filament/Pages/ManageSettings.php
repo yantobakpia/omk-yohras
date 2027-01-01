@@ -70,7 +70,9 @@ class ManageSettings extends Page implements HasForms
                     Forms\Components\TextInput::make('omk_name')
                         ->label('Nama organisasi')
                         ->required()
-                        ->maxLength(120),
+                        ->maxLength(120)
+                        ->columnSpanFull()
+                        ->helperText('Nama lengkap hingga 120 karakter akan disimpan.'),
                     Forms\Components\TextInput::make('parish_name')
                         ->label('Nama paroki')
                         ->maxLength(120),

@@ -19,6 +19,7 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Str;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Illuminate\View\View;
 
@@ -34,7 +35,7 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::hex('#344D3B'),
             ])
-            ->brandName(fn (): string => Setting::get('omk_name', 'OMK Paroki'))
+            ->brandName(fn (): string => Str::limit(Setting::get('omk_name', 'OMK Paroki'), 20))
             ->brandLogo(fn (): ?string => Setting::imageUrl('logo'))
             ->brandLogoHeight('2rem')
             ->globalSearch()
