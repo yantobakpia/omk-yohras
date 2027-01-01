@@ -19,24 +19,24 @@
 <header x-data="{ open: false, scrolled: false }"
         x-init="scrolled = window.scrollY > 8"
         @scroll.window.passive="scrolled = window.scrollY > 8"
-        @resize.window="if (window.innerWidth >= 1024) open = false"
+        @resize.window="if (window.innerWidth >= 1536) open = false"
         @keydown.escape.window="open = false"
         :class="scrolled ? 'bg-ivory/70 shadow-sm' : 'bg-ivory/95'"
         class="sticky top-0 z-40 border-b border-line/80 backdrop-blur transition-colors duration-300">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 lg:gap-4 lg:px-8">
-        <a href="{{ route('beranda') }}" class="flex shrink-0 items-center gap-3">
+    <div class="mx-auto flex max-w-screen-2xl items-center justify-between gap-3 px-5 py-4 lg:gap-4 lg:px-8">
+        <a href="{{ route('beranda') }}" class="flex min-w-0 items-center gap-3">
             @if ($logo)
                 <img src="{{ $logo }}" alt="Logo {{ $omkName }}" class="h-10 w-10 rounded-full object-cover">
             @else
                 <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/60 font-display text-sm font-semibold text-forest" aria-hidden="true">OMK</span>
             @endif
-            <span class="hidden leading-tight min-[380px]:block">
-                <span class="block font-display text-lg font-semibold text-heading">{{ $omkName }}</span>
-                <span class="block text-xs uppercase tracking-[0.16em] text-sage">Komunitas Orang Muda Katolik</span>
+            <span class="hidden min-w-0 leading-tight min-[380px]:block">
+                <span class="block truncate font-display text-lg font-semibold text-heading">{{ $omkName }}</span>
+                <span class="block truncate text-xs uppercase tracking-[0.16em] text-sage">Komunitas Orang Muda Katolik</span>
             </span>
         </a>
 
-        <nav class="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1" aria-label="Navigasi utama">
+        <nav class="hidden min-w-0 items-center gap-0.5 2xl:flex xl:gap-1" aria-label="Navigasi utama">
             @foreach ($links as $link)
                 @php($active = request()->routeIs(...$link['patterns']))
                 <a href="{{ route($link['route']) }}"
@@ -52,13 +52,13 @@
 
         <a href="{{ route('public.evaluation') }}"
            @if ($evaluationActive) aria-current="page" @endif
-           class="hidden shrink-0 whitespace-nowrap rounded border px-3 py-2 text-sm font-semibold transition-colors lg:inline-flex xl:px-4 {{ $evaluationActive ? 'border-forest bg-forest text-ivory-contrast' : 'border-forest text-forest hover:bg-forest hover:text-ivory-contrast' }}">
+           class="hidden shrink-0 whitespace-nowrap rounded border px-3 py-2 text-sm font-semibold transition-colors 2xl:inline-flex xl:px-4 {{ $evaluationActive ? 'border-forest bg-forest text-ivory-contrast' : 'border-forest text-forest hover:bg-forest hover:text-ivory-contrast' }}">
             <span class="xl:hidden" aria-hidden="true">Masukan</span>
             <span class="hidden xl:inline">Sampaikan Masukan</span>
         </a>
 
         <button type="button"
-                class="inline-flex items-center justify-center rounded border border-line p-2 text-forest lg:hidden"
+                class="inline-flex items-center justify-center rounded border border-line p-2 text-forest 2xl:hidden"
                 @click="open = !open"
                 :aria-expanded="open.toString()"
                 :aria-label="open ? 'Tutup menu navigasi' : 'Buka menu navigasi'"
@@ -71,7 +71,7 @@
         </button>
     </div>
 
-    <div id="menu-seluler" x-show="open" x-cloak x-transition.opacity class="border-t border-line bg-ivory lg:hidden">
+    <div id="menu-seluler" x-show="open" x-cloak x-transition.opacity class="border-t border-line bg-ivory 2xl:hidden">
         <nav class="mx-auto flex max-w-6xl flex-col px-5 py-3" aria-label="Navigasi seluler">
             @foreach ($links as $link)
                 @php($active = request()->routeIs(...$link['patterns']))
