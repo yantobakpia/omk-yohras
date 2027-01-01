@@ -19,6 +19,8 @@
 <header x-data="{ open: false, scrolled: false }"
         x-init="scrolled = window.scrollY > 8"
         @scroll.window.passive="scrolled = window.scrollY > 8"
+        @resize.window="if (window.innerWidth >= 1024) open = false"
+        @keydown.escape.window="open = false"
         :class="scrolled ? 'bg-ivory/70 shadow-sm' : 'bg-ivory/95'"
         class="sticky top-0 z-40 border-b border-line/80 backdrop-blur transition-colors duration-300">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 lg:gap-4 lg:px-8">
@@ -28,7 +30,7 @@
             @else
                 <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/60 font-display text-sm font-semibold text-forest" aria-hidden="true">OMK</span>
             @endif
-            <span class="hidden leading-tight sm:block">
+            <span class="hidden leading-tight min-[380px]:block">
                 <span class="block font-display text-lg font-semibold text-heading">{{ $omkName }}</span>
                 <span class="block text-xs uppercase tracking-[0.16em] text-sage">Komunitas Orang Muda Katolik</span>
             </span>
@@ -59,8 +61,9 @@
                 class="inline-flex items-center justify-center rounded border border-line p-2 text-forest lg:hidden"
                 @click="open = !open"
                 :aria-expanded="open.toString()"
+                :aria-label="open ? 'Tutup menu navigasi' : 'Buka menu navigasi'"
                 aria-controls="menu-seluler">
-            <span class="sr-only">Buka menu navigasi</span>
+            <span class="sr-only" x-text="open ? 'Tutup menu navigasi' : 'Buka menu navigasi'"></span>
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                 <path x-show="!open" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
                 <path x-show="open" stroke-linecap="round" d="M6 6l12 12M18 6L6 18" x-cloak/>
@@ -73,6 +76,7 @@
             @foreach ($links as $link)
                 @php($active = request()->routeIs(...$link['patterns']))
                 <a href="{{ route($link['route']) }}"
+                   @click="open = false"
                    @if ($active) aria-current="page" @endif
                    class="flex items-center justify-between border-b border-line/60 py-3 text-sm font-medium transition-colors {{ $active ? 'text-heading' : 'text-ink-soft hover:text-forest' }}">
                     {{ $link['label'] }}
@@ -82,6 +86,7 @@
                 </a>
             @endforeach
             <a href="{{ route('public.evaluation') }}"
+               @click="open = false"
                @if ($evaluationActive) aria-current="page" @endif
                class="mt-4 rounded border px-4 py-2 text-center text-sm font-semibold {{ $evaluationActive ? 'border-forest bg-forest text-ivory-contrast' : 'border-forest text-forest' }}">
                 Sampaikan Masukan

@@ -1,10 +1,7 @@
 import './bootstrap';
+import Alpine from 'alpinejs';
 import siteSearch from './site-search';
 
-const registerSiteSearch = (Alpine) => Alpine.data('siteSearch', siteSearch);
-
-if (window.Alpine) {
-    registerSiteSearch(window.Alpine);
-} else {
-    document.addEventListener('alpine:init', () => registerSiteSearch(window.Alpine));
-}
+Alpine.data('siteSearch', siteSearch);
+window.Alpine = Alpine;
+Alpine.start();
