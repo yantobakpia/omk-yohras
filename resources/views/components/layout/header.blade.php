@@ -21,7 +21,7 @@
         @scroll.window.passive="scrolled = window.scrollY > 8"
         :class="scrolled ? 'bg-ivory/70 shadow-sm' : 'bg-ivory/95'"
         class="sticky top-0 z-40 border-b border-line/80 backdrop-blur transition-colors duration-300">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 lg:gap-4 lg:px-8">
         <a href="{{ route('beranda') }}" class="flex shrink-0 items-center gap-3">
             @if ($logo)
                 <img src="{{ $logo }}" alt="Logo {{ $omkName }}" class="h-10 w-10 rounded-full object-cover">
@@ -34,15 +34,15 @@
             </span>
         </a>
 
-        <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigasi utama">
+        <nav class="hidden min-w-0 items-center gap-0.5 lg:flex xl:gap-1" aria-label="Navigasi utama">
             @foreach ($links as $link)
                 @php($active = request()->routeIs(...$link['patterns']))
                 <a href="{{ route($link['route']) }}"
                    @if ($active) aria-current="page" @endif
-                   class="relative rounded px-3 py-2 text-sm font-medium transition-colors {{ $active ? 'text-heading' : 'text-ink-soft hover:text-forest' }}">
+                   class="relative whitespace-nowrap rounded px-2.5 py-2 text-sm font-medium transition-colors xl:px-3 {{ $active ? 'text-heading' : 'text-ink-soft hover:text-forest' }}">
                     {{ $link['label'] }}
                     @if ($active)
-                        <span class="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold" aria-hidden="true"></span>
+                        <span class="absolute inset-x-2.5 -bottom-0.5 h-0.5 rounded-full bg-gold xl:inset-x-3" aria-hidden="true"></span>
                     @endif
                 </a>
             @endforeach
@@ -50,8 +50,9 @@
 
         <a href="{{ route('public.evaluation') }}"
            @if ($evaluationActive) aria-current="page" @endif
-           class="hidden shrink-0 rounded border px-4 py-2 text-sm font-semibold transition-colors lg:inline-flex {{ $evaluationActive ? 'border-forest bg-forest text-ivory-contrast' : 'border-forest text-forest hover:bg-forest hover:text-ivory-contrast' }}">
-            Sampaikan Masukan
+           class="hidden shrink-0 whitespace-nowrap rounded border px-3 py-2 text-sm font-semibold transition-colors lg:inline-flex xl:px-4 {{ $evaluationActive ? 'border-forest bg-forest text-ivory-contrast' : 'border-forest text-forest hover:bg-forest hover:text-ivory-contrast' }}">
+            <span class="xl:hidden" aria-hidden="true">Masukan</span>
+            <span class="hidden xl:inline">Sampaikan Masukan</span>
         </a>
 
         <button type="button"
