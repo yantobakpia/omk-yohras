@@ -31,7 +31,7 @@
                 <span class="flex h-10 w-10 items-center justify-center rounded-full border border-gold/60 font-display text-sm font-semibold text-forest" aria-hidden="true">OMK</span>
             @endif
             <span class="hidden min-w-0 leading-tight min-[380px]:block">
-                <span class="block truncate font-display text-lg font-semibold text-heading">{{ $omkName }}</span>
+                <span class="block whitespace-normal break-words font-display text-lg font-semibold text-heading">{{ $omkName }}</span>
                 <span class="block truncate text-xs uppercase tracking-[0.16em] text-sage">Komunitas Orang Muda Katolik</span>
             </span>
         </a>
