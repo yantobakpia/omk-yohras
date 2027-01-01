@@ -2,6 +2,7 @@
 
 use App\Filament\Resources\EvaluationResource;
 use App\Filament\Resources\EvaluationResource\Pages\ListEvaluations;
+use App\Filament\Resources\MemberResource\Pages\ListMembers;
 use App\Filament\Resources\NeighborhoodResource\Pages\ViewNeighborhood;
 use App\Filament\Resources\NeighborhoodResource\RelationManagers\MembersRelationManager;
 use App\Filament\Resources\NewsResource;
@@ -56,6 +57,25 @@ it('keeps a long organization name in site identity and admin branding', functio
         ->assertSee('overflow-wrap: anywhere', false);
 
     expect(filament()->getPanel('admin')->getBrandName())->toBe($name);
+});
+
+it('downloads the member list directly as an Excel file', function () {
+    $user = User::factory()->create(['is_active' => true]);
+    Member::factory()->create(['full_name' => 'Maria Anggota']);
+
+    $this->actingAs($user);
+
+    $download = Livewire::test(ListMembers::class)
+        ->callAction('exportExcel')
+        ->assertFileDownloaded(
+            'data-anggota.xlsx',
+            contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        );
+
+    $content = base64_decode(data_get($download->effects, 'download.content'), true);
+
+    expect($content)->not->toBeFalse()
+        ->and(substr($content, 0, 2))->toBe('PK');
 });
 
 it('renders every admin list page without navigation errors', function () {
