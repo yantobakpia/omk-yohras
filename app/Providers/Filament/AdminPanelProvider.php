@@ -13,13 +13,14 @@ use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
-use Illuminate\Support\Str;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Illuminate\View\View;
 
@@ -35,11 +36,26 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::hex('#344D3B'),
             ])
-            ->brandName(fn (): string => Str::limit(Setting::get('omk_name', 'OMK Paroki'), 20))
+            ->brandName(fn (): string => Setting::get('omk_name', 'OMK Paroki'))
             ->brandLogo(fn (): ?string => Setting::imageUrl('logo'))
             ->brandLogoHeight('2rem')
             ->globalSearch()
             ->globalSearchKeyBindings(['ctrl+k', 'cmd+k'])
+            ->renderHook(
+                PanelsRenderHook::STYLES_AFTER,
+                fn (): HtmlString => new HtmlString('<style>
+                    .fi-sidebar-header > div { flex: 1 1 0%; min-width: 0; }
+                    .fi-sidebar-header > div > a { display: block; min-width: 0; }
+                    .fi-sidebar-header .fi-logo {
+                        max-width: 100%;
+                        min-width: 0;
+                        white-space: normal;
+                        overflow-wrap: anywhere;
+                        font-size: .875rem;
+                        line-height: 1.25rem;
+                    }
+                </style>'),
+            )
             ->renderHook(
                 'panels::auth.login.form.after',
                 fn (): View => view('filament.login-note'),
